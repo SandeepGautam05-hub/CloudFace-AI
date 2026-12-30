@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: cloudface-ai-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    healthCheckPath: /api/health
+    disk:
+      name: cloudface-data
+      mountPath: /app/data
+      sizeGB: 5
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////app/data/cloudface.db
+      - key: QDRANT_MODE
+        value: local
+      - key: QDRANT_PATH
+        value: /app/data/qdrant
+      - key: STORAGE_BACKEND
+        value: local
+      - key: LOCAL_STORAGE_PATH
+        value: /app/data/storage
+      - key: MODELS_DIR
+        value: /app/data/models
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SEED_DEMO_DATA
+        value: "true"
